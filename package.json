@@ -1,0 +1,21 @@
+{
+  "name": "gunshoot",
+  "version": "1.0.0",
+  "description": "GunShoot - fast-movement browser arena FPS (Three.js)",
+  "scripts": {
+    "build": "node -e \"require('fs').rmSync('dist/chunks',{recursive:true,force:true})\" && esbuild src/main.js --bundle --splitting --format=esm --target=es2020 --outdir=dist --entry-names=game --chunk-names=chunks/[name]-[hash] --minify --legal-comments=none",
+    "serve": "node -e \"const http=require('http'),fs=require('fs'),path=require('path');const mime={'.html':'text/html; charset=utf-8','.js':'text/javascript; charset=utf-8','.mjs':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.woff2':'font/woff2','.svg':'image/svg+xml','.png':'image/png','.json':'application/json'};http.createServer((req,res)=>{const u=decodeURIComponent((req.url||'/').split('?')[0]);let p=path.resolve('.',u==='/'?'index.html':u.replace(/^\\//,''));if(!p.startsWith(path.resolve('.'))){res.writeHead(403);return res.end('Forbidden');}if(fs.existsSync(p)&&fs.statSync(p).isDirectory())p=path.join(p,'index.html');fs.readFile(p,(e,d)=>{if(e){res.writeHead(404);return res.end('Not found');}res.writeHead(200,{'Content-Type':mime[path.extname(p).toLowerCase()]||'application/octet-stream'});res.end(d);});}).listen(8123,()=>console.log('GunShoot serving at http://localhost:8123'))\""
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@fontsource-variable/archivo": "^5.3.0",
+    "@fontsource/archivo-black": "^5.3.0",
+    "@fontsource/space-mono": "^5.3.0",
+    "esbuild": "^0.28.2",
+    "puppeteer-core": "^25.18.1",
+    "three": "^0.170.0"
+  },
+  "private": true
+}
+
